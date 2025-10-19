@@ -1,0 +1,210 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "메인 콘텐츠로 건너뛰기" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "모두의 태양광 홈페이지로 이동" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]:
+          - generic [ref=e9]: ☀
+          - generic [ref=e10]: 모두의 태양광
+      - button "메뉴 열기" [ref=e11]:
+        - generic [ref=e12]: 메뉴 열기
+        - img [ref=e13]
+  - main [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e21]: 🌱 기후금융의 미래
+          - heading "저탄소 사회를 향한 지속가능한 투자" [level=1] [ref=e22]:
+            - text: 저탄소 사회를 향한
+            - text: 지속가능한 투자
+          - paragraph [ref=e23]:
+            - text: 협동조합 방식의 투명한 태양광 투자로
+            - text: 안정적인 수익과 환경 가치를 동시에 실현합니다
+          - generic [ref=e24]:
+            - link "투자 시작하기" [ref=e25] [cursor=pointer]:
+              - /url: /projects
+              - button "투자 시작하기" [ref=e26]
+            - link "자세히 알아보기" [ref=e27] [cursor=pointer]:
+              - /url: /about
+              - button "자세히 알아보기" [ref=e28]
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - heading "실시간 환경 임팩트" [level=2] [ref=e31]
+            - paragraph [ref=e32]: 모두의 태양광이 만들어가는 변화
+          - generic [ref=e33]:
+            - generic [ref=e34]:
+              - img [ref=e36]
+              - generic [ref=e39]: 25.6MW
+              - generic [ref=e40]: 총 발전용량
+              - generic [ref=e41]: 연간 약 35,000MWh 생산
+            - generic [ref=e42]:
+              - img [ref=e44]
+              - generic [ref=e47]: 18,420톤
+              - generic [ref=e48]: CO₂ 감축량
+              - generic [ref=e49]: 연간 온실가스 감축 효과
+            - generic [ref=e50]:
+              - img [ref=e52]
+              - generic [ref=e55]: 42.8톤
+              - generic [ref=e56]: 미세먼지 감축
+              - generic [ref=e57]: PM2.5, NOx 등 대기오염 물질
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - heading "세 가지 핵심 가치" [level=2] [ref=e61]
+          - paragraph [ref=e62]: 지속가능한 투자의 새로운 기준을 제시합니다
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - img [ref=e66]
+            - heading "완전한 투명성" [level=3] [ref=e69]
+            - paragraph [ref=e70]: 협동조합 방식의 민주적 운영으로 모든 투자 과정과 수익 분배가 투명하게 공개됩니다.
+            - generic [ref=e71]: 100% 투명 공개
+          - generic [ref=e72]:
+            - img [ref=e74]
+            - heading "검증된 안정성" [level=3] [ref=e76]
+            - paragraph [ref=e77]: 정부 지원 정책(REC, SMP)과 20년 장기 전력 판매 계약으로 안정적인 수익을 보장합니다.
+            - generic [ref=e78]: 연 6-8% 안정 수익
+          - generic [ref=e79]:
+            - img [ref=e81]
+            - heading "환경 임팩트" [level=3] [ref=e83]
+            - paragraph [ref=e84]: 투자 수익과 동시에 탄소 중립과 대기질 개선에 직접 기여하는 의미 있는 투자입니다.
+            - generic [ref=e85]: 연 18,420톤 CO₂ 감축
+      - generic [ref=e87]:
+        - heading "지속가능한 투자를 시작하세요" [level=2] [ref=e88]
+        - paragraph [ref=e89]: 1,000만원부터 시작하는 협동조합 태양광 투자
+        - generic [ref=e90]:
+          - link "투자 프로젝트 보기" [ref=e91] [cursor=pointer]:
+            - /url: /projects
+            - button "투자 프로젝트 보기" [ref=e92]
+          - link "투자 가이드 다운로드" [ref=e93] [cursor=pointer]:
+            - /url: /about
+            - button "투자 가이드 다운로드" [ref=e94]
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e98]: 150억원
+            - generic [ref=e99]: 누적 투자금액
+          - generic [ref=e100]:
+            - generic [ref=e102]: 1,250명
+            - generic [ref=e103]: 조합원 수
+          - generic [ref=e104]:
+            - generic [ref=e106]: 42개
+            - generic [ref=e107]: 운영 프로젝트
+          - generic [ref=e108]:
+            - generic [ref=e109]: 7.2%
+            - generic [ref=e110]: 평균 수익률
+      - generic [ref=e112]:
+        - heading "간단한 4단계로 시작하세요" [level=2] [ref=e113]
+        - paragraph [ref=e114]: 복잡한 절차 없이 쉽고 빠르게 태양광 투자를 시작할 수 있습니다
+        - generic [ref=e115]:
+          - generic [ref=e116]:
+            - generic [ref=e118]: 👤
+            - generic [ref=e119]: STEP 01
+            - heading "회원가입" [level=3] [ref=e120]
+            - paragraph [ref=e121]: 본인인증 후 조합원 가입
+          - generic [ref=e122]:
+            - generic [ref=e124]: ⚡
+            - generic [ref=e125]: STEP 02
+            - heading "프로젝트 선택" [level=3] [ref=e126]
+            - paragraph [ref=e127]: 투자하고 싶은 발전소 선택
+          - generic [ref=e128]:
+            - generic [ref=e130]: 💰
+            - generic [ref=e131]: STEP 03
+            - heading "투자 신청" [level=3] [ref=e132]
+            - paragraph [ref=e133]: 투자 금액 결정 후 신청
+          - generic [ref=e134]:
+            - generic [ref=e136]: 📈
+            - generic [ref=e137]: STEP 04
+            - heading "수익 분배" [level=3] [ref=e138]
+            - paragraph [ref=e139]: 매월 안정적인 배당금 수령
+      - generic [ref=e141]:
+        - generic [ref=e142]:
+          - heading "신뢰할 수 있는 파트너" [level=2] [ref=e143]
+          - paragraph [ref=e144]: 검증된 기관들과 함께 안전한 투자 환경을 구축합니다
+        - generic [ref=e145]:
+          - generic [ref=e147]: 한국에너지공단
+          - generic [ref=e149]: 산업통상자원부
+          - generic [ref=e151]: 한국전력공사
+          - generic [ref=e153]: 신재생에너지협회
+      - generic [ref=e155]:
+        - heading "기후금융의 미래에 참여하세요" [level=2] [ref=e156]
+        - paragraph [ref=e157]:
+          - text: 지속가능한 투자로 안정적인 수익과 환경 가치를 동시에 실현하는
+          - strong [ref=e158]: 모두의 태양광
+          - text: 과 함께하세요
+        - generic [ref=e159]:
+          - link "투자 시작하기" [ref=e160] [cursor=pointer]:
+            - /url: /projects
+            - button "투자 시작하기" [ref=e161]
+          - link "무료 회원가입" [ref=e162] [cursor=pointer]:
+            - /url: /auth/register
+            - button "무료 회원가입" [ref=e163]
+        - generic [ref=e164]:
+          - generic [ref=e165]:
+            - img [ref=e166]
+            - text: 최소 투자금액 1,000만원부터
+          - generic [ref=e168]:
+            - img [ref=e169]
+            - text: 연 평균 6-8% 안정 수익률
+          - generic [ref=e171]:
+            - img [ref=e172]
+            - text: 100% 투명한 수익 분배
+  - contentinfo [ref=e174]:
+    - generic [ref=e175]:
+      - generic [ref=e176]:
+        - generic [ref=e177]:
+          - generic [ref=e180]: 모두의 태양광
+          - paragraph [ref=e181]: 시민참여형 재생에너지 투자 플랫폼으로, 개인 투자자와 태양광 발전 사업을 연결하여 안정적인 재생에너지 투자를 가능하게 합니다.
+          - generic [ref=e182]:
+            - link [ref=e183] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e184]
+            - link [ref=e186] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e187]
+            - link [ref=e189] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e190]
+        - generic [ref=e192]:
+          - heading "서비스" [level=3] [ref=e193]
+          - list [ref=e194]:
+            - listitem [ref=e195]:
+              - link "투자 프로젝트" [ref=e196] [cursor=pointer]:
+                - /url: /projects
+            - listitem [ref=e197]:
+              - link "서비스 소개" [ref=e198] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e199]:
+              - link "투자 현황" [ref=e200] [cursor=pointer]:
+                - /url: /dashboard
+            - listitem [ref=e201]:
+              - link "캠페인 참여" [ref=e202] [cursor=pointer]:
+                - /url: /campaigns
+        - generic [ref=e203]:
+          - heading "고객지원" [level=3] [ref=e204]
+          - list [ref=e205]:
+            - listitem [ref=e206]:
+              - link "자주 묻는 질문" [ref=e207] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e208]:
+              - link "문의하기" [ref=e209] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e210]:
+              - link "이용약관" [ref=e211] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e212]:
+              - link "개인정보처리방침" [ref=e213] [cursor=pointer]:
+                - /url: /privacy
+      - generic [ref=e215]:
+        - generic [ref=e216]:
+          - paragraph [ref=e217]: "사업자등록번호: 000-00-00000 | 통신판매업신고번호: 제2024-서울강남-0000호"
+          - paragraph [ref=e218]: "서울특별시 강남구 테헤란로 123, 456호 | 대표: 홍길동 | 전화: 02-1234-5678"
+        - paragraph [ref=e220]: © 2024 모두의 태양광. All rights reserved.
+  - button "접근성 설정 메뉴" [ref=e222]:
+    - img [ref=e223]
+  - button "Open Next.js Dev Tools" [ref=e230] [cursor=pointer]:
+    - img [ref=e231]
+  - alert [ref=e234]
+```

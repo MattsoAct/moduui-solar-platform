@@ -1,0 +1,455 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ================================
+// User Authentication & Members
+// ================================
+
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  passwordHash      String    @map("password_hash")
+  phoneNumber       String    @map("phone_number")
+  isVerified        Boolean   @default(false) @map("is_verified")
+  isActive          Boolean   @default(true) @map("is_active")
+  lastLoginAt       DateTime? @map("last_login_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  member            Member?
+  sessions          UserSession[]
+  verificationCodes VerificationCode[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  token     String   @unique
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+}
+
+model VerificationCode {
+  id        String              @id @default(uuid()) @db.Uuid
+  userId    String              @map("user_id") @db.Uuid
+  type      VerificationCodeType
+  code      String
+  expiresAt DateTime            @map("expires_at")
+  isUsed    Boolean             @default(false) @map("is_used")
+  createdAt DateTime            @default(now()) @map("created_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("verification_codes")
+}
+
+model Member {
+  id                      String      @id @default(uuid()) @db.Uuid
+  userId                  String      @unique @map("user_id") @db.Uuid
+  memberNumber            String      @unique @map("member_number")
+  name                    String
+  residentNumberEncrypted String      @map("resident_number_encrypted")
+  address                 Json        // { street, city, zipCode, detail }
+  bankAccount             Json        // { bankCode, accountNumber, accountHolder }
+  memberGrade             MemberGrade @default(REGULAR) @map("member_grade")
+  joinDate                DateTime    @map("join_date") @db.Date
+  status                  MemberStatus @default(ACTIVE)
+  referredBy              String?     @map("referred_by") @db.Uuid // 추천인 회원 ID
+  createdAt               DateTime    @default(now()) @map("created_at")
+  updatedAt               DateTime    @updatedAt @map("updated_at")
+
+  // Relations
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  referrer          Member?             @relation("MemberReferral", fields: [referredBy], references: [id])
+  referrals         Member[]            @relation("MemberReferral")
+  investments       Investment[]
+  documents         Document[]
+  dividendPayments  DividendPayment[]
+  votes             Vote[]
+  campaignActivities CampaignActivity[]
+
+  @@map("members")
+}
+
+// ================================
+// Projects & Investments
+// ================================
+
+model Project {
+  id                    String        @id @default(uuid()) @db.Uuid
+  name                  String
+  description           String?
+  location              String
+  address               Json          // { street, city, zipCode, coordinates }
+  capacityKw            Decimal       @map("capacity_kw") @db.Decimal(10, 2)
+  targetAmount          BigInt        @map("target_amount")
+  currentAmount         BigInt        @default(0) @map("current_amount")
+  expectedReturnRate    Decimal       @map("expected_return_rate") @db.Decimal(5, 2)
+  investmentPeriodMonths Int          @map("investment_period_months")
+  status                ProjectStatus @default(RECRUITING)
+  startDate             DateTime?     @map("start_date") @db.Date
+  endDate               DateTime?     @map("end_date") @db.Date
+  constructionStartDate DateTime?     @map("construction_start_date") @db.Date
+  operationStartDate    DateTime?     @map("operation_start_date") @db.Date
+  images                Json?         // Array of image URLs
+  documents             Json?         // Array of document URLs
+  createdAt             DateTime      @default(now()) @map("created_at")
+  updatedAt             DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  investments Investment[]
+
+  @@map("projects")
+}
+
+model Investment {
+  id                    String            @id @default(uuid()) @db.Uuid
+  memberId              String            @map("member_id") @db.Uuid
+  projectId             String            @map("project_id") @db.Uuid
+  fixedContribution     BigInt            @default(100000) @map("fixed_contribution")
+  memberLoan            BigInt            @map("member_loan")
+  totalAmount           BigInt            @map("total_amount")
+  expectedMonthlyReturn BigInt            @map("expected_monthly_return")
+  investmentDate        DateTime          @map("investment_date") @db.Date
+  status                InvestmentStatus  @default(PENDING)
+  applicationData       Json?             @map("application_data") // Store application form data
+  reviewNotes           String?           @map("review_notes")
+  approvedAt            DateTime?         @map("approved_at")
+  approvedBy            String?           @map("approved_by")
+  createdAt             DateTime          @default(now()) @map("created_at")
+  updatedAt             DateTime          @updatedAt @map("updated_at")
+
+  // Relations
+  member           Member            @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  project          Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  virtualAccount   VirtualAccount?
+  documents        Document[]
+  dividendPayments DividendPayment[]
+
+  @@map("investments")
+}
+
+// ================================
+// Payment & Banking
+// ================================
+
+model VirtualAccount {
+  id            String    @id @default(uuid()) @db.Uuid
+  investmentId  String    @unique @map("investment_id") @db.Uuid
+  accountNumber String    @map("account_number")
+  bankCode      String    @map("bank_code")
+  bankName      String    @map("bank_name")
+  depositAmount BigInt    @map("deposit_amount")
+  isDeposited   Boolean   @default(false) @map("is_deposited")
+  depositedAt   DateTime? @map("deposited_at")
+  expiresAt     DateTime  @map("expires_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  investment Investment @relation(fields: [investmentId], references: [id], onDelete: Cascade)
+
+  @@map("virtual_accounts")
+}
+
+model DividendPayment {
+  id                  String              @id @default(uuid()) @db.Uuid
+  investmentId        String              @map("investment_id") @db.Uuid
+  memberId            String              @map("member_id") @db.Uuid
+  period              String              // YYYY-MM format
+  grossAmount         BigInt              @map("gross_amount") // Gross dividend amount
+  taxAmount           BigInt              @map("tax_amount") // Tax amount
+  netAmount           BigInt              @map("net_amount") // Net dividend amount
+  paymentDate         DateTime?           @map("payment_date") @db.Date
+  bankTransactionId   String?             @map("bank_transaction_id")
+  status              DividendPaymentStatus @default(PENDING)
+  failureReason       String?             @map("failure_reason")
+  retryCount          Int                 @default(0) @map("retry_count")
+  calculatedAt        DateTime            @map("calculated_at")
+  paidAt              DateTime?           @map("paid_at")
+  transactionId       String?             @map("transaction_id")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+
+  // Relations
+  investment Investment @relation(fields: [investmentId], references: [id], onDelete: Cascade)
+  member     Member     @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([investmentId, period])
+  @@index([memberId, period])
+  @@index([period, status])
+  @@map("dividend_payments")
+}
+
+// ================================
+// Documents & Certificates
+// ================================
+
+model Document {
+  id           String       @id @default(uuid()) @db.Uuid
+  memberId     String       @map("member_id") @db.Uuid
+  investmentId String?      @map("investment_id") @db.Uuid
+  documentType DocumentType @map("document_type")
+  title        String
+  filePath     String       @map("file_path")
+  fileSize     BigInt       @map("file_size")
+  mimeType     String       @map("mime_type")
+  isSigned     Boolean      @default(false) @map("is_signed")
+  signedAt     DateTime?    @map("signed_at")
+  downloadCount Int         @default(0) @map("download_count")
+  generatedAt  DateTime     @default(now()) @map("generated_at")
+
+  // Relations
+  member     Member      @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  investment Investment? @relation(fields: [investmentId], references: [id], onDelete: Cascade)
+
+  @@map("documents")
+}
+
+// ================================
+// Governance & Voting
+// ================================
+
+model Voting {
+  id              String        @id @default(uuid()) @db.Uuid
+  title           String
+  description     String
+  options         Json          // Array of voting options
+  startDate       DateTime      @map("start_date")
+  endDate         DateTime      @map("end_date")
+  eligibleMembers Json?         @map("eligible_members") // Array of member IDs, null means all members
+  status          VotingStatus  @default(DRAFT)
+  results         Json?         // Voting results after completion
+  createdBy       String        @map("created_by")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  votes Vote[]
+
+  @@map("votings")
+}
+
+model Vote {
+  id        String   @id @default(uuid()) @db.Uuid
+  votingId  String   @map("voting_id") @db.Uuid
+  memberId  String   @map("member_id") @db.Uuid
+  choice    String   // Selected option
+  votedAt   DateTime @default(now()) @map("voted_at")
+
+  // Relations
+  voting Voting @relation(fields: [votingId], references: [id], onDelete: Cascade)
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([votingId, memberId])
+  @@map("votes")
+}
+
+model AssemblyNotice {
+  id          String              @id @default(uuid()) @db.Uuid
+  title       String
+  content     String
+  noticeType  AssemblyNoticeType  @map("notice_type")
+  scheduledAt DateTime?           @map("scheduled_at")
+  location    String?
+  agenda      Json?               // Array of agenda items
+  attachments Json?               // Array of attachment URLs
+  status      NoticeStatus        @default(DRAFT)
+  publishedAt DateTime?           @map("published_at")
+  createdBy   String              @map("created_by")
+  createdAt   DateTime            @default(now()) @map("created_at")
+  updatedAt   DateTime            @updatedAt @map("updated_at")
+
+  @@map("assembly_notices")
+}
+
+// ================================
+// Campaigns
+// ================================
+
+model Campaign {
+  id          String         @id @default(uuid()) @db.Uuid
+  name        String
+  description String
+  type        CampaignType
+  targetGoal  BigInt?        @map("target_goal")
+  currentProgress BigInt     @default(0) @map("current_progress")
+  startDate   DateTime       @map("start_date") @db.Date
+  endDate     DateTime?      @map("end_date") @db.Date
+  status      CampaignStatus @default(ACTIVE)
+  rewards     Json?          // Reward structure
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  // Relations
+  activities CampaignActivity[]
+
+  @@map("campaigns")
+}
+
+model CampaignActivity {
+  id         String           @id @default(uuid()) @db.Uuid
+  campaignId String           @map("campaign_id") @db.Uuid
+  memberId   String           @map("member_id") @db.Uuid
+  type       CampaignActivityType
+  data       Json             // Activity-specific data
+  points     Int              @default(0)
+  status     ActivityStatus   @default(PENDING)
+  createdAt  DateTime         @default(now()) @map("created_at")
+
+  // Relations
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@map("campaign_activities")
+}
+
+// ================================
+// System & Audit
+// ================================
+
+model AuditLog {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String?   @map("user_id") @db.Uuid
+  action    String
+  resource  String
+  resourceId String?  @map("resource_id")
+  oldData   Json?     @map("old_data")
+  newData   Json?     @map("new_data")
+  ipAddress String?   @map("ip_address")
+  userAgent String?   @map("user_agent")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}
+
+// ================================
+// Enums
+// ================================
+
+enum VerificationCodeType {
+  EMAIL_VERIFICATION
+  PHONE_VERIFICATION
+  PASSWORD_RESET
+  TWO_FACTOR_AUTH
+}
+
+enum MemberGrade {
+  REGULAR
+  PREMIUM
+  VIP
+}
+
+enum MemberStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  WITHDRAWN
+}
+
+enum ProjectStatus {
+  DRAFT
+  RECRUITING
+  FUNDING_COMPLETE
+  UNDER_CONSTRUCTION
+  OPERATING
+  COMPLETED
+  CANCELLED
+}
+
+enum InvestmentStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  DEPOSIT_PENDING
+  DEPOSIT_COMPLETE
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum DividendPaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum DocumentType {
+  MEMBER_CERTIFICATE
+  CONTRIBUTION_CERTIFICATE
+  LOAN_CERTIFICATE
+  DIVIDEND_STATEMENT
+  TAX_DOCUMENT
+  CONTRACT
+  OTHER
+}
+
+enum VotingStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum AssemblyNoticeType {
+  GENERAL_ASSEMBLY
+  EXTRAORDINARY_ASSEMBLY
+  BOARD_MEETING
+  ANNOUNCEMENT
+}
+
+enum NoticeStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CampaignType {
+  SITE_DISCOVERY
+  FUNDING
+  MEMBER_RECRUITMENT
+  AWARENESS
+}
+
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum CampaignActivityType {
+  SITE_SUBMISSION
+  REFERRAL
+  SOCIAL_SHARE
+  SURVEY_COMPLETION
+  EVENT_PARTICIPATION
+}
+
+enum ActivityStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REWARDED
+}

@@ -1,0 +1,31 @@
+{
+  "timestamp": "2025-10-09T11:45:00.950Z",
+  "configuration": {
+    "baseUrl": "http://localhost:3000",
+    "concurrency": 5,
+    "duration": 10,
+    "rampUp": 5
+  },
+  "results": {
+    "duration": "12.482s",
+    "totalRequests": 39,
+    "totalResponses": 39,
+    "requestsPerSecond": 3,
+    "errors": 0,
+    "timeouts": 0,
+    "errorRate": "0%",
+    "responseTime": {
+      "average": "1245ms",
+      "min": "589ms",
+      "max": "1912ms",
+      "p50": "1252ms",
+      "p95": "1812ms",
+      "p99": "1912ms"
+    },
+    "statusCodes": {
+      "200": 27,
+      "400": 12
+    },
+    "errorTypes": {}
+  }
+}

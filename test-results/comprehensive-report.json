@@ -1,0 +1,46 @@
+{
+  "timestamp": "2025-10-09T11:37:34.516Z",
+  "duration": "1038s",
+  "results": {
+    "unit": {
+      "passed": 0,
+      "failed": 1,
+      "coverage": 0
+    },
+    "integration": {
+      "passed": 0,
+      "failed": 1,
+      "coverage": 0
+    },
+    "e2e": {
+      "passed": 0,
+      "failed": 1,
+      "coverage": 0
+    },
+    "performance": {
+      "passed": 0,
+      "failed": 1,
+      "benchmarks": []
+    },
+    "security": {
+      "passed": 0,
+      "failed": 1,
+      "vulnerabilities": []
+    },
+    "accessibility": {
+      "passed": 0,
+      "failed": 1,
+      "violations": []
+    },
+    "overall": {
+      "passed": 0,
+      "failed": 6,
+      "coverage": 0
+    }
+  },
+  "summary": {
+    "totalTests": 6,
+    "passRate": 0,
+    "coverage": 0
+  }
+}

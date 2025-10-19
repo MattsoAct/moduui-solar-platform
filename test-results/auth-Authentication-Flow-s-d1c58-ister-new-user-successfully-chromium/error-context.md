@@ -1,0 +1,125 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "메인 콘텐츠로 건너뛰기" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "모두의 태양광 홈페이지로 이동" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]:
+          - generic [ref=e9]: ☀
+          - generic [ref=e10]: 모두의 태양광
+      - navigation "주요 메뉴" [ref=e11]:
+        - link "투자 프로젝트" [ref=e12] [cursor=pointer]:
+          - /url: /projects
+        - link "서비스 소개" [ref=e13] [cursor=pointer]:
+          - /url: /about
+        - button "캠페인 참여" [ref=e14] [cursor=pointer]
+      - generic [ref=e15]:
+        - link "로그인" [ref=e16] [cursor=pointer]:
+          - /url: /auth/login
+          - button "로그인" [ref=e17]
+        - link "회원가입" [ref=e18] [cursor=pointer]:
+          - /url: /auth/register
+          - button "회원가입" [ref=e19]
+  - main [ref=e20]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - heading "회원가입" [level=1] [ref=e24]
+        - paragraph [ref=e25]: 모두의 태양광에서 안전한 재생에너지 투자를 시작하세요
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e29]: "1"
+          - generic [ref=e30]: 기본정보
+        - generic [ref=e32]:
+          - generic [ref=e33]: "2"
+          - generic [ref=e34]: 상세정보
+      - generic [ref=e35]:
+        - heading "기본 정보 입력" [level=3] [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - generic [ref=e41]:
+                - generic [ref=e42]: 이메일*
+                - textbox [ref=e43]
+              - generic [ref=e44]:
+                - generic [ref=e45]: 비밀번호*
+                - textbox [ref=e46]
+                - paragraph [ref=e47]: 8자 이상, 영문과 숫자를 포함해주세요
+              - generic [ref=e48]:
+                - generic [ref=e49]: 비밀번호 확인*
+                - textbox [ref=e50]
+              - generic [ref=e51]:
+                - generic [ref=e52]: 휴대폰 번호*
+                - textbox "010-1234-5678" [ref=e53]
+              - generic [ref=e54]:
+                - generic [ref=e55]: 이름*
+                - textbox [ref=e56]
+              - generic [ref=e57]:
+                - generic [ref=e58]: 주민등록번호*
+                - textbox "123456-1234567" [ref=e59]
+                - paragraph [ref=e60]: 본인인증을 위해 필요합니다
+            - button "다음" [ref=e62]
+          - paragraph [ref=e64]:
+            - text: 이미 계정이 있으신가요?
+            - link "로그인하기" [ref=e65] [cursor=pointer]:
+              - /url: /auth/login
+  - contentinfo [ref=e66]:
+    - generic [ref=e67]:
+      - generic [ref=e68]:
+        - generic [ref=e69]:
+          - generic [ref=e72]: 모두의 태양광
+          - paragraph [ref=e73]: 시민참여형 재생에너지 투자 플랫폼으로, 개인 투자자와 태양광 발전 사업을 연결하여 안정적인 재생에너지 투자를 가능하게 합니다.
+          - generic [ref=e74]:
+            - link [ref=e75] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e76]
+            - link [ref=e78] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e79]
+            - link [ref=e81] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e82]
+        - generic [ref=e84]:
+          - heading "서비스" [level=3] [ref=e85]
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - link "투자 프로젝트" [ref=e88] [cursor=pointer]:
+                - /url: /projects
+            - listitem [ref=e89]:
+              - link "서비스 소개" [ref=e90] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e91]:
+              - link "투자 현황" [ref=e92] [cursor=pointer]:
+                - /url: /dashboard
+            - listitem [ref=e93]:
+              - link "캠페인 참여" [ref=e94] [cursor=pointer]:
+                - /url: /campaigns
+        - generic [ref=e95]:
+          - heading "고객지원" [level=3] [ref=e96]
+          - list [ref=e97]:
+            - listitem [ref=e98]:
+              - link "자주 묻는 질문" [ref=e99] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e100]:
+              - link "문의하기" [ref=e101] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e102]:
+              - link "이용약관" [ref=e103] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e104]:
+              - link "개인정보처리방침" [ref=e105] [cursor=pointer]:
+                - /url: /privacy
+      - generic [ref=e107]:
+        - generic [ref=e108]:
+          - paragraph [ref=e109]: "사업자등록번호: 000-00-00000 | 통신판매업신고번호: 제2024-서울강남-0000호"
+          - paragraph [ref=e110]: "서울특별시 강남구 테헤란로 123, 456호 | 대표: 홍길동 | 전화: 02-1234-5678"
+        - paragraph [ref=e112]: © 2024 모두의 태양광. All rights reserved.
+  - button "접근성 설정 메뉴" [ref=e114]:
+    - img [ref=e115]
+  - button "Open Next.js Dev Tools" [ref=e122] [cursor=pointer]:
+    - img [ref=e123]
+  - alert [ref=e126]
+```

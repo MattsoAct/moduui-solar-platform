@@ -1,0 +1,188 @@
+/* ROOT ENERGY 벤치마킹 색상 팔레트 */
+:root {
+  /* Primary Colors - ROOT ENERGY 스타일 */
+  --primary-blue: #00B4D8;      /* 메인 브랜드 컬러 */
+  --primary-teal: #0096C7;      /* 어두운 청록 */
+  --primary-cyan: #0077B6;      /* 진한 청록 */
+  
+  /* Secondary Colors */
+  --secondary-yellow: #FFB703;  /* 태양 에너지 */
+  --secondary-orange: #FB8500;  /* 액센트 */
+  
+  /* Success/Environment */
+  --success-green: #06D6A0;     /* 환경 임팩트 */
+  --eco-green: #38B000;         /* 나무/친환경 */
+  --impact-green: #52B788;      /* 임팩트 표시 */
+  
+  /* Neutral */
+  --white: #FFFFFF;
+  --gray-50: #F8F9FA;
+  --gray-100: #E9ECEF;
+  --gray-200: #DEE2E6;
+  --gray-300: #CED4DA;
+  --gray-600: #6C757D;
+  --gray-800: #343A40;
+  --gray-900: #212529;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--primary-blue), var(--primary-teal));
+  --gradient-success: linear-gradient(135deg, var(--success-green), var(--eco-green));
+  --gradient-energy: linear-gradient(135deg, var(--secondary-yellow), var(--secondary-orange));
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 180, 216, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 180, 216, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 180, 216, 0.16);
+  --shadow-primary: 0 4px 12px rgba(0, 180, 216, 0.3);
+}
+
+/* Typography Scale - ROOT ENERGY 스타일 */
+.stat-number {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  line-height: 1.1;
+}
+
+.stat-increase {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--success-green);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 16px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.body-text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--gray-800);
+}
+
+/* Button Styles - ROOT ENERGY 스타일 */
+.btn-primary-root {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-primary-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 180, 216, 0.4);
+}
+
+.btn-secondary-root {
+  background: white;
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary-root:hover {
+  background: var(--primary-blue);
+  color: white;
+}
+
+/* Card Styles - ROOT ENERGY 스타일 */
+.card-root {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  border: 1px solid var(--gray-100);
+}
+
+.card-root:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Progress Bar - ROOT ENERGY 스타일 */
+.progress-root {
+  width: 100%;
+  height: 8px;
+  background-color: var(--gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill-root {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: 4px;
+  transition: width 1.5s ease-out;
+}
+
+/* Impact Icons */
+.impact-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Animations */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fillProgress {
+  from { width: 0%; }
+  to { width: var(--progress-percentage); }
+}
+
+.animate-count-up {
+  animation: countUp 0.6s ease-out forwards;
+}
+
+.animate-progress {
+  animation: fillProgress 1.5s ease-out forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stat-number {
+    font-size: 36px;
+  }
+  
+  .section-title {
+    font-size: 24px;
+  }
+  
+  .btn-primary-root,
+  .btn-secondary-root {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}

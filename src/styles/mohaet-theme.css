@@ -1,0 +1,151 @@
+/* 모햇 스타일 테마 CSS */
+
+/* 커스텀 색상 팔레트 */
+:root {
+  --mohaet-blue: #3B82F6;
+  --mohaet-blue-light: #EFF6FF;
+  --mohaet-green: #10B981;
+  --mohaet-green-light: #ECFDF5;
+  --mohaet-yellow: #F59E0B;
+  --mohaet-yellow-light: #FFFBEB;
+  --mohaet-purple: #8B5CF6;
+  --mohaet-purple-light: #F3E8FF;
+  --mohaet-orange: #F97316;
+  --mohaet-orange-light: #FFF7ED;
+  --mohaet-gray: #6B7280;
+  --mohaet-gray-light: #F9FAFB;
+}
+
+/* 모햇 스타일 카드 */
+.mohaet-card {
+  @apply rounded-3xl p-8 relative overflow-hidden transition-all duration-300 hover:shadow-lg;
+}
+
+.mohaet-card-blue {
+  background-color: var(--mohaet-blue-light);
+}
+
+.mohaet-card-green {
+  background-color: var(--mohaet-green-light);
+}
+
+.mohaet-card-yellow {
+  background-color: var(--mohaet-yellow-light);
+}
+
+.mohaet-card-purple {
+  background-color: var(--mohaet-purple-light);
+}
+
+.mohaet-card-orange {
+  background-color: var(--mohaet-orange-light);
+}
+
+.mohaet-card-gray {
+  background-color: var(--mohaet-gray-light);
+}
+
+/* 모햇 스타일 버튼 */
+.mohaet-button {
+  @apply px-6 py-3 rounded-xl font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.mohaet-button-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+}
+
+.mohaet-button-outline {
+  @apply border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500;
+}
+
+/* 모햇 스타일 타이포그래피 */
+.mohaet-heading-xl {
+  @apply text-4xl md:text-6xl font-bold text-gray-900 leading-tight;
+}
+
+.mohaet-heading-lg {
+  @apply text-3xl font-bold text-gray-900 mb-4;
+}
+
+.mohaet-heading-md {
+  @apply text-2xl font-bold text-gray-900 mb-4;
+}
+
+.mohaet-text-lg {
+  @apply text-xl text-gray-600;
+}
+
+.mohaet-text-base {
+  @apply text-gray-700;
+}
+
+/* 모햇 스타일 일러스트레이션 컨테이너 */
+.mohaet-illustration {
+  @apply absolute bottom-4 right-4;
+}
+
+/* 모햇 스타일 다운로드 아이콘 */
+.mohaet-download-icon {
+  @apply flex items-center text-gray-600 cursor-pointer hover:text-blue-600 transition-colors;
+}
+
+/* 모햇 스타일 네비게이션 */
+.mohaet-nav-item {
+  @apply text-gray-700 hover:text-blue-600 transition-colors font-medium px-2 py-1;
+}
+
+.mohaet-nav-item-active {
+  @apply text-red-500 border-b-2 border-red-500;
+}
+
+/* 모햇 스타일 프로젝트 카드 */
+.mohaet-project-card {
+  @apply rounded-3xl p-6 hover:shadow-lg transition-shadow;
+}
+
+/* 모햇 스타일 진행률 바 */
+.mohaet-progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.mohaet-progress-fill {
+  @apply h-2 rounded-full bg-blue-500;
+}
+
+.mohaet-progress-complete {
+  @apply bg-gray-400;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .mohaet-card {
+    @apply p-6;
+  }
+  
+  .mohaet-heading-xl {
+    @apply text-3xl;
+  }
+}
+
+/* 애니메이션 */
+@keyframes mohaet-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.mohaet-float {
+  animation: mohaet-float 3s ease-in-out infinite;
+}
+
+/* 호버 효과 */
+.mohaet-hover-lift {
+  @apply transition-transform duration-300 hover:-translate-y-1;
+}
+
+.mohaet-hover-scale {
+  @apply transition-transform duration-300 hover:scale-105;
+}
